@@ -1,0 +1,11 @@
+const express = require('express');
+const app = express();
+app.use(express.json());
+const tasks = [];
+app.get('/', (q, r) => r.send('Task Tracker'));
+app.get('/health', (q, r) => r.json({ status: 'ok' }));
+app.get('/version', (q, r) => r.json({ v: process.env.APP_VERSION || 'local' }));
+app.get('/tasks', (q, r) => r.json(tasks));
+app.post('/tasks', (q, r) => { tasks.push(q.body); r.status(201).json(q.body); });
+if (require.main === module) app.listen(3000);
+module.exports = app;
